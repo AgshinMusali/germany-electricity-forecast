@@ -8,9 +8,20 @@ Electricity companies need tomorrow's consumption forecast so they can adjust po
 
 Source: Bundesnetzagentur | SMARD.de (CC BY 4.0)
 
+## Features
+
+- `lag1`, `lag7`: consumption yesterday and one week ago, because tomorrow is usually similar.
+- `holiday`, `holiday_lag7`: share of German states on holiday (24 and 31 December count as 1), for that day and one week earlier. Factories and offices stop, so demand drops.
+- `bridge`, `bridge_lag7`: a working day squeezed between a holiday and a weekend, when many people take leave.
+- `prexmas`, `prexmas_lag7`: 20–23 December, the days before Christmas.
+
+The `_lag7` columns tell the model that last week's value may have been unusual.
+
 ## Data split
 
 - Train: 2015–2024. Validation: 2025. Test: 2026 (1 January – 20 December).
 - The data is not shuffled: the model learns from the past and predicts the future, as in real life.
 - The test set was opened only once, with the final model retrained on 2015–2025.
   
+
+
