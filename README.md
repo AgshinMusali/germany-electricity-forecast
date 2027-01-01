@@ -35,6 +35,12 @@ MAE = average daily error in GWh (lower is better).
 
 The test error is higher than the validation error. Features were chosen by looking at validation results, so the validation score may be optimistic. The cause of the gap has not been checked.
 
+## Limitations
+
+- The model forecasts only one day ahead, because it needs yesterday's consumption.
+- It has no information about weather, strikes, or political and economic changes, so it cannot anticipate sudden events.
+- The 2026 test ends on 20 December. The last 11 days of the year were not tested, so the pre-Christmas features are largely unchecked on 2026.
+
 Source: Bundesnetzagentur | SMARD.de (CC BY 4.0)
 
 ## Data split
