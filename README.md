@@ -6,8 +6,6 @@ The data comes from SMARD, Germany's official electricity market data platform, 
 
 Electricity companies need tomorrow's consumption forecast so they can adjust power plant output accordingly.
 
-Source: Bundesnetzagentur | SMARD.de (CC BY 4.0)
-
 ## Features
 
 - `lag1`, `lag7`: consumption yesterday and one week ago, because tomorrow is usually similar.
@@ -17,11 +15,35 @@ Source: Bundesnetzagentur | SMARD.de (CC BY 4.0)
 
 The `_lag7` columns tell the model that last week's value may have been unusual.
 
+## Results
+
+MAE = average daily error in GWh (lower is better).
+
+| Model (validation 2025) | MAE |
+|---|---|
+| Baseline: yesterday (`lag1`) | 86.0 |
+| Baseline: one week ago (`lag7`) | 55.2 |
+| Linear regression + holiday share | 39.2 |
+| Linear regression + bridge days | 37.2 |
+| HistGradientBoosting | 35.0 |
+| HistGradientBoosting + pre-Christmas (final) | 34.5 |
+
+| Test 2026 (opened once) | MAE |
+|---|---|
+| Baseline: one week ago | 61.1 |
+| Final model | 39.4 |
+
+The test error is higher than the validation error. Features were chosen by looking at validation results, so the validation score may be optimistic. The cause of the gap has not been checked.
+
+Source: Bundesnetzagentur | SMARD.de (CC BY 4.0)
+
 ## Data split
 
 - Train: 2015–2024. Validation: 2025. Test: 2026 (1 January – 20 December).
 - The data is not shuffled: the model learns from the past and predicts the future, as in real life.
 - The test set was opened only once, with the final model retrained on 2015–2025.
+
+
   
 
 
