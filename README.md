@@ -35,6 +35,12 @@ MAE = average daily error in GWh (lower is better).
 
 The test error is higher than the validation error. Features were chosen by looking at validation results, so the validation score may be optimistic. The cause of the gap has not been checked.
 
+### LSTM experiment (validation only)
+
+An LSTM with 32 units, using only the previous 30 days of consumption (no holiday features), reached a validation MAE of 31.9 GWh on 2025 (mean of 3 seeds: 32.0, 31.3, 32.5; std 0.6). HistGradientBoosting with holiday features reached 34.5 GWh (single seed).
+
+This comparison covers one validation year only. The LSTM was not evaluated on the 2026 test set, so the test result (39.4 GWh) belongs to HistGradientBoosting.
+
 ## Limitations
 
 - The model forecasts only one day ahead, because it needs yesterday's consumption.
